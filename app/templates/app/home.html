@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Student Management System
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'list' %}">Students</a>
+            <a href="{% url 'add' %}">Add Student</a>
+        </div>
+    </nav>
+
+    <div class="messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome back, Admin</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Here's what's happening in your system today.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Total Students</h3>
+                <div class="value">{{ student_count }}</div>
+                <p style="background: #e8eaf6; padding: 0.3rem 0.6rem; border-radius: 4px; display: inline-block; font-size: 0.8rem; color: var(--primary-color); margin-top: 0.5rem;">Registered Students</p>
+            </div>
+            
+            <div class="card" style="border-left-color: var(--success-color);">
+                <h3>Active Students</h3>
+                <div class="value">{{ student_count }}</div>
+                <p style="background: #e8f5e9; padding: 0.3rem 0.6rem; border-radius: 4px; display: inline-block; font-size: 0.8rem; color: var(--success-color); margin-top: 0.5rem;">Currently Enrolled</p>
+            </div>
+            
+            <div class="card" style="border-left-color: var(--accent-color);">
+                <h3>Total Courses</h3>
+                <div class="value">{{ course_count }}</div>
+                <p style="background: #fff8e1; padding: 0.3rem 0.6rem; border-radius: 4px; display: inline-block; font-size: 0.8rem; color: #f57f17; margin-top: 0.5rem;">Unique Courses</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Quick Overview</h2>
+                <a href="{% url 'list' %}" class="btn btn-outline btn-sm">View All Students</a>
+            </div>
+            
+            <p style="text-align: center; padding: 2rem; color: var(--text-muted);">Please go to the <strong><a href="{% url 'list' %}" style="color: var(--primary-color);">Students List</a></strong> to see all data.</p>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-color); border-radius: var(--radius);">
+                <h3>System Attendance Indicator</h3>
+                <div style="margin-top: 1rem; width: 100%; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden;">
+                    <div style="width: 85%; height: 100%; background: var(--primary-color);"></div>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">Current overall campus attendance: <strong>85%</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

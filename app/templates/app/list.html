@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory | Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Student Management System
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'list' %}">Students</a>
+            <a href="{% url 'add' %}">Add Student</a>
+        </div>
+    </nav>
+
+    <div class="messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="table-container">
+            <div class="table-header">
+                <h1>Student Directory</h1>
+                <div class="filter-group">
+                    <a href="{% url 'add' %}" class="btn btn-primary btn-sm">+ Add New</a>
+                </div>
+            </div>
+
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Department/Year</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><strong>{{ student.rollno }}</strong></td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.standard }}</td>
+                        <td><span class="badge badge-success">Enrolled</span></td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="{% url 'detail' student.id %}" class="btn btn-outline btn-sm" title="View"><span class="icon">👁️</span></a>
+                                <a href="{% url 'update' student.id %}" class="btn btn-outline btn-sm" style="border-color: #3949ab; color: #3949ab;" title="Edit"><span class="icon">✏️</span></a>
+                                <button onclick="openDeleteModal('{{ student.id }}', '{{ student.name }}')" class="btn btn-outline btn-sm" style="border-color: var(--danger-color); color: var(--danger-color);" title="Delete"><span class="icon">🗑️</span></button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-muted);">No student records found. Click "Add New" to create one.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Simple Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 style="color: var(--danger-color);">⚠️ Confirmation</h2>
+            <p>Are you sure you want to delete <strong id="studentName"></strong>?</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button onclick="closeDeleteModal()" class="btn btn-outline">Cancel</button>
+                <form id="deleteForm" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDeleteModal(id, name) {
+            document.getElementById('studentName').innerText = name;
+            document.getElementById('deleteForm').action = "/delete/" + id + "/";
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+
+        // Close on overlay click
+        window.onclick = function(event) {
+            let modal = document.getElementById('deleteModal');
+            if (event.target == modal) {
+                closeDeleteModal();
+            }
+        }
+    </script>
+</body>
+</html>

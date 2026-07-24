@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details | Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Student Management System
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'list' %}">Students</a>
+            <a href="{% url 'add' %}">Add Student</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px; margin-top: 2rem;">
+        <div class="detail-card">
+            <div class="detail-header">
+                <div class="profile-avatar">{{ student.name.0|upper }}</div>
+                <h1>{{ student.name }}</h1>
+                <p style="opacity: 0.9;">Roll Number: {{ student.rollno }}</p>
+            </div>
+            
+            <div class="detail-body">
+                <div class="info-section">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Personal Details</h3>
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">{{ student.name }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">{{ student.dob }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Mobile Number</div>
+                        <div class="info-value">{{ student.mobileno }}</div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Academic Details</h3>
+                    <div class="info-item">
+                        <div class="info-label">Course / Program</div>
+                        <div class="info-value">{{ student.course }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Standard / Year / Department</div>
+                        <div class="info-value">{{ student.standard }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value"><span class="badge badge-success">Enrolled</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-footer">
+                <a href="{% url 'list' %}" class="btn btn-outline" style="margin-right: auto;">← Back to List</a>
+                <a href="{% url 'update' student.id %}" class="btn btn-outline" style="border-color: #3949ab; color: #3949ab;">Edit Record</a>
+                <button onclick="openDeleteModal()" class="btn btn-danger">Delete Student</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="deleteModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 style="color: var(--danger-color);">Wait!</h2>
+            <p>Are you sure you want to permanently delete <strong>{{ student.name }}</strong>?</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button onclick="closeDeleteModal()" class="btn btn-outline">Cancel</button>
+                <form action="{% url 'delete' student.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDeleteModal() { document.getElementById('deleteModal').style.display = 'flex'; }
+        function closeDeleteModal() { document.getElementById('deleteModal').style.display = 'none'; }
+    </script>
+</body>
+</html>

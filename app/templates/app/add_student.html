@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/add_student.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Student Management System
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'list' %}">Students</a>
+            <a href="{% url 'add' %}">Add Student</a>
+        </div>
+    </nav>
+
+    <div class="messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <h1 class="form-title">Add New Student</h1>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-section">
+                    <h3 class="form-section-title">👤 Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">Full Name</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.dob.id_for_label }}">Date of Birth</label>
+                            {{ form.dob }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.mobileno.id_for_label }}">Mobile Number</label>
+                            {{ form.mobileno }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">🎓 Academic Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="{{ form.rollno.id_for_label }}">Roll Number</label>
+                            {{ form.rollno }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.course.id_for_label }}">Course Name</label>
+                            {{ form.course }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.standard.id_for_label }}">Department / Year</label>
+                            {{ form.standard }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-footer" style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                    <a href="{% url 'list' %}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Deletion | Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/delete.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Student Management System
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'list' %}">Students</a>
+            <a href="{% url 'add' %}">Add Student</a>
+        </div>
+    </nav>
+
+    <div style="display: flex; align-items: center; justify-content: center; min-height: 70vh;">
+        <div class="modal-content" style="box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border: 1px solid var(--border-color);">
+            <h2 style="color: var(--danger-color);">⚠️ Confirmation Required</h2>
+            <p>Are you sure you want to delete <strong>{{ student.name }}</strong>?</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;">This record (#{{ student.rollno }}) will be permanently removed.</p>
+            
+            <div class="modal-actions" style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="{% url 'detail' student.id %}" class="btn btn-outline" style="text-decoration: none;">Cancel</a>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
